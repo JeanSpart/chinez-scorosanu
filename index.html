@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chinez Scorosanu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+      :root {
+          --bg: #0b0d14;
+          --text: #eef0f6;
+          --muted: rgba(238, 240, 246, 0.58);
+          --radius: 16px;
+          --gap: 24px;
+      }
+
+      *, *::before, *::after {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+      }
+
+      body {
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          font-family: 'Inter', system-ui, -apple-system, sans-serif;
+          color: var(--text);
+          line-height: 1.5;
+          -webkit-font-smoothing: antialiased;
+          background-color: var(--bg);
+          background-image:
+                  radial-gradient(ellipse 65% 45% at 15% 8%, rgba(107, 33, 168, 0.34), transparent 70%),
+                  radial-gradient(ellipse 55% 40% at 88% 14%, rgba(15, 118, 110, 0.30), transparent 70%),
+                  radial-gradient(ellipse 60% 45% at 80% 85%, rgba(159, 18, 57, 0.24), transparent 72%),
+                  radial-gradient(ellipse 55% 45% at 12% 82%, rgba(180, 83, 9, 0.20), transparent 70%);
+          background-attachment: fixed;
+      }
+
+      /* Header / Titlu centrat sus */
+      header {
+          text-align: center;
+          padding: 68px 24px 44px;
+          max-width: 820px;
+          margin: 0 auto;
+      }
+
+      header h1 {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: clamp(2.5rem, 6vw, 4rem);
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          background: linear-gradient(110deg, #f3f0ff 0%, #d8b4fe 40%, #5eead4 78%, #fcd34d 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          text-shadow: 0 6px 28px rgba(107, 33, 168, 0.28);
+      }
+
+      .divider {
+          width: 110px;
+          height: 3px;
+          margin: 18px auto 0;
+          border-radius: 999px;
+          background: linear-gradient(90deg, #9f1239, #6b21a8, #0f766e, #b45309);
+          box-shadow: 0 0 18px rgba(107, 33, 168, 0.45);
+      }
+
+      /* Container principal */
+      main {
+          flex: 1;
+          width: 100%;
+          max-width: 1140px;
+          margin: 0 auto;
+          padding: 0 24px 80px;
+      }
+
+      /* Card foto cu variabile de culoare proprii */
+      .photo-card {
+          --card-bg: #151829;
+          --card-bg-hover: #1c2038;
+          --card-border: #4338ca;
+          --card-accent: #818cf8;
+          --card-glow: rgba(67, 56, 202, 0.35);
+      }
+
+      .photo-frame {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 4 / 3;
+          border-radius: var(--radius);
+          overflow: hidden;
+          background: var(--card-bg);
+          border: 1.5px dashed var(--card-border);
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+          transition:
+                  transform 0.3s ease,
+                  background 0.25s ease,
+                  border-color 0.25s ease,
+                  box-shadow 0.3s ease;
+      }
+
+      .photo-frame:hover {
+          transform: translateY(-3px);
+          background: var(--card-bg-hover);
+          border-color: var(--card-accent);
+          box-shadow: 0 14px 36px var(--card-glow), 0 8px 24px rgba(0, 0, 0, 0.45);
+      }
+
+      /* Poza principală (sus, în degradeu violet -> petrol) */
+      .featured {
+          margin-bottom: var(--gap);
+          --card-bg: linear-gradient(135deg, #211233 0%, #102430 55%, #2a1320 100%);
+          --card-bg-hover: linear-gradient(135deg, #2a1742 0%, #143040 55%, #38192a 100%);
+          --card-border: #7e22ce;
+          --card-accent: #0d9488;
+          --card-glow: rgba(126, 34, 206, 0.36);
+      }
+
+      .featured .photo-frame {
+          aspect-ratio: 16 / 9;
+      }
+
+      /* Grid cu 3 coloane pe desktop */
+      .gallery-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: var(--gap);
+      }
+
+      /* Nuanțe închise care se repetă automat pentru orice poză nouă adăugată */
+      .gallery-grid .photo-card:nth-child(6n + 1) {
+          --card-bg: linear-gradient(145deg, #101d36, #0d1629);
+          --card-bg-hover: linear-gradient(145deg, #16284a, #121f38);
+          --card-border: #1d4ed8;
+          --card-accent: #3b82f6;
+          --card-glow: rgba(29, 78, 216, 0.36);
+      }
+
+      .gallery-grid .photo-card:nth-child(6n + 2) {
+          --card-bg: linear-gradient(145deg, #0d2622, #091b18);
+          --card-bg-hover: linear-gradient(145deg, #123630, #0e2622);
+          --card-border: #0f766e;
+          --card-accent: #14b8a6;
+          --card-glow: rgba(15, 118, 110, 0.36);
+      }
+
+      .gallery-grid .photo-card:nth-child(6n + 3) {
+          --card-bg: linear-gradient(145deg, #231233, #180c24);
+          --card-bg-hover: linear-gradient(145deg, #301847, #221133);
+          --card-border: #7e22ce;
+          --card-accent: #a855f7;
+          --card-glow: rgba(126, 34, 206, 0.38);
+      }
+
+      .gallery-grid .photo-card:nth-child(6n + 4) {
+          --card-bg: linear-gradient(145deg, #2e111d, #1f0b14);
+          --card-bg-hover: linear-gradient(145deg, #3f1728, #2b0f1b);
+          --card-border: #9f1239;
+          --card-accent: #e11d48;
+          --card-glow: rgba(159, 18, 57, 0.38);
+      }
+
+      .gallery-grid .photo-card:nth-child(6n + 5) {
+          --card-bg: linear-gradient(145deg, #2b1a0e, #1d1109);
+          --card-bg-hover: linear-gradient(145deg, #3b2413, #29180c);
+          --card-border: #b45309;
+          --card-accent: #d97706;
+          --card-glow: rgba(180, 83, 9, 0.36);
+      }
+
+      .gallery-grid .photo-card:nth-child(6n + 6) {
+          --card-bg: linear-gradient(145deg, #0d222e, #091821);
+          --card-bg-hover: linear-gradient(145deg, #123040, #0d222e);
+          --card-border: #0e7490;
+          --card-accent: #06b6d4;
+          --card-glow: rgba(14, 116, 144, 0.36);
+      }
+
+      /* Placeholder vizual */
+      .placeholder {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          text-align: center;
+          padding: 16px;
+          user-select: none;
+      }
+
+      .placeholder svg {
+          width: 36px;
+          height: 36px;
+          color: var(--card-accent);
+          filter: drop-shadow(0 0 10px var(--card-glow));
+      }
+
+      .placeholder .label {
+          font-size: 0.95rem;
+          font-weight: 500;
+          color: var(--text);
+      }
+
+      .placeholder .hint {
+          font-size: 0.78rem;
+          color: var(--muted);
+      }
+
+      /* Poza reală (se activează automat când decomentezi <img>) */
+      .photo-frame img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.45s ease;
+      }
+
+      .photo-frame:has(img) {
+          border: 1.5px solid var(--card-border);
+          cursor: zoom-in;
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      }
+
+      .photo-frame:has(img):hover {
+          border-color: var(--card-accent);
+          box-shadow: 0 16px 40px var(--card-glow), 0 10px 26px rgba(0, 0, 0, 0.55);
+      }
+
+      .photo-card:hover .photo-frame img {
+          transform: scale(1.035);
+      }
+
+      /* Footer */
+      footer {
+          text-align: center;
+          padding: 28px 24px 40px;
+          font-size: 0.85rem;
+          color: var(--muted);
+          border-top: 1px solid rgba(238, 240, 246, 0.08);
+      }
+
+      /* Lightbox (mărire poză la click) */
+      .lightbox {
+          position: fixed;
+          inset: 0;
+          background: rgba(7, 8, 14, 0.92);
+          backdrop-filter: blur(8px);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 24px;
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.25s ease;
+          z-index: 100;
+      }
+
+      .lightbox.open {
+          opacity: 1;
+          pointer-events: auto;
+      }
+
+      .lightbox img {
+          max-width: 92vw;
+          max-height: 86vh;
+          border-radius: 12px;
+          object-fit: contain;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      }
+
+      .lightbox-close {
+          position: absolute;
+          top: 20px;
+          right: 26px;
+          background: none;
+          border: none;
+          color: #eef0f6;
+          font-size: 2.1rem;
+          line-height: 1;
+          cursor: pointer;
+          padding: 4px 10px;
+          transition: color 0.2s ease;
+      }
+
+      .lightbox-close:hover {
+          color: #a855f7;
+      }
+
+      /* Adaptare pentru tabletă și telefon */
+      @media (max-width: 900px) {
+          .gallery-grid {
+              grid-template-columns: repeat(2, 1fr);
+              gap: 18px;
+          }
+
+          .featured {
+              margin-bottom: 18px;
+          }
+      }
+
+      @media (max-width: 560px) {
+          header {
+              padding: 50px 20px 34px;
+          }
+
+          .featured .photo-frame {
+              aspect-ratio: 4 / 3;
+          }
+
+          .gallery-grid {
+              grid-template-columns: 1fr;
+              gap: 20px;
+          }
+      }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Chinez Scorosanu</h1>
+  <div class="divider"></div>
+</header>
+
+<main>
+  <!-- POZA PRINCIPALĂ (lată, sus) -->
+  <article class="photo-card featured">
+    <div class="photo-frame">
+      <img src="cmake-build-debug/poze/WhatsApp%20Image%202026-12-28%20at%2021.29.08.jpeg">
+    </div>
+  </article>
+
+  <!-- GRID CU 6 LOCURI PENTRU POZE (3 pe rând pe desktop) -->
+  <section class="gallery-grid">
+
+    <article class="photo-card">
+      <div class="photo-frame">
+        <img src="cmake-build-debug/poze/2.jpeg">
+      </div>
+    </article>
+
+    <article class="photo-card">
+      <div class="photo-frame">
+        <img src="cmake-build-debug/poze/3.jpeg">
+      </div>
+    </article>
+
+    <article class="photo-card">
+      <div class="photo-frame">
+        <img src="cmake-build-debug/poze/4.jpeg">
+      </div>
+    </article>
+
+    <article class="photo-card">
+      <div class="photo-frame">
+        <img src = "cmake-build-debug/poze/5.jpeg">
+      </div>
+    </article>
+
+    <article class="photo-card">
+      <div class="photo-frame">
+        <img src="cmake-build-debug/poze/6.jpeg">
+      </div>
+    </article>
+
+    <article class="photo-card">
+      <div class="photo-frame">
+        <img src="cmake-build-debug/poze/ch.png">
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 Chinez Scorosanu
+</footer>
+
+<!-- Fereastră pentru mărirea pozelor -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Închide">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.photo-frame img').forEach(img => {
+        img.addEventListener('click', () => {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.add('open');
+            lightbox.setAttribute('aria-hidden', 'false');
+        });
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => {
+        if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeLightbox();
+    });
+</script>
+
+</body>
+</html>
